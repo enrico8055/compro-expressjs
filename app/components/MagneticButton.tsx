@@ -7,13 +7,15 @@ export default function MagneticButton({ children }: any) {
   const ref = useRef<HTMLButtonElement>(null)
 
   const handleMouseMove = (e: React.MouseEvent) => {
-    const rect = ref.current?.getBoundingClientRect()
-    if (!rect) return
+    const el = ref.current
+    if (!el) return
+
+    const rect = el.getBoundingClientRect()
 
     const x = e.clientX - rect.left - rect.width / 2
     const y = e.clientY - rect.top - rect.height / 2
 
-    ref.current.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`
+    el.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`
   }
 
   const handleMouseLeave = () => {
