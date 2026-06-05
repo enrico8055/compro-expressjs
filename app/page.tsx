@@ -143,6 +143,57 @@ export default function Home() {
         ))}
       </motion.section>
 
+      {/* LIVE MARKET */}
+      <section className="py-12 px-6 border-y border-white/10 bg-black">
+        <div className="max-w-7xl mx-auto">
+          <div
+            className="tradingview-widget-container"
+            dangerouslySetInnerHTML={{
+              __html: `
+          <div class="tradingview-widget-container__widget"></div>
+          <script
+            type="text/javascript"
+            src="https://s3.tradingview.com/external-embedding/embed-widget-tickers.js"
+            async>
+          {
+            "symbols": [
+              {
+                "proName": "BINANCE:BTCUSD",
+                "title": "BTC/USD"
+              },
+              {
+                "proName": "FX_IDC:USDIDR",
+                "title": "USD/IDR"
+              },
+              {
+                "proName": "FX_IDC:CHFIDR",
+                "title": "CHF/IDR"
+              },
+              {
+                "proName": "IDX:BBCA",
+                "title": "BBCA"
+              },
+              {
+                "proName": "IDX:BBRI",
+                "title": "BBRI"
+              },
+              {
+                "proName": "IDX:BMRI",
+                "title": "BMRI"
+              }
+            ],
+            "colorTheme": "dark",
+            "isTransparent": true,
+            "showSymbolLogo": true,
+            "locale": "id"
+          }
+          </script>
+        `,
+            }}
+          />
+        </div>
+      </section>
+
       {/* CTA */}
       <section className="py-32 px-6 text-center" id="contact">
         <h2 className="text-4xl md:text-5xl font-bold">
